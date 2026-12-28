@@ -5,13 +5,17 @@ on:
   push:
     branches: [lingxi]
 
+concurrency:
+  group: lingxi-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: xcode-27
+    runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
