@@ -12,7 +12,7 @@ jobs:
   build:
     name: Build unsigned IPA
     runs-on: macos-26-intel
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           xcodebuild build \
             -project ElementX.xcodeproj \
             -scheme ElementX \
-            -configuration Release \
+            -configuration Debug \
             -destination 'generic/platform=iOS' \
             -derivedDataPath DerivedData \
             CODE_SIGNING_ALLOWED=NO \
@@ -44,11 +44,13 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
             SWIFT_VERSION=5.0 \
+            ARCHS=arm64 \
+            SWIFT_OPTIMIZATION_LEVEL=-Onone \
             2>&1 | tee build.log | tail -50; ec=${PIPESTATUS[0]}; if [ $ec -ne 0 ]; then grep -E 'error:|BUILD FAILED|fatal error' build.log | head -20 | while IFS= read -r l; do echo "::error::$l"; done; exit $ec; fi
 
       - name: Package IPA
         run: |
-          APP=$(find DerivedData/Build/Products -maxdepth 2 -name "*.app" -path "*Release-iphoneos*" | head -1)
+          APP=$(find DerivedData/Build/Products -maxdepth 2 -name "*.app" -path "*Debug-iphoneos*" | head -1)
           echo "App: $APP"
           test -n "$APP"
           /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$APP/Info.plist"
