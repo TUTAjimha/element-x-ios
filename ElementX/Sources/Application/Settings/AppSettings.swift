@@ -226,7 +226,7 @@ final class AppSettings: @unchecked Sendable {
     /// **Note:** This property isn't overridable as it in unexpected for forks to come across the error (or to even have a "Pro" app).
     let elementProAppStoreURL: URL = "https://apps.apple.com/app/element-pro-for-work/id6502951615"
     
-    @UserPreference(defaultValue: AppAppearance.light)
+    @UserPreference
     var appAppearance: AppAppearance
     
     // MARK: - Security
@@ -465,7 +465,7 @@ final class AppSettings: @unchecked Sendable {
         _lastVersionLaunched = UserPreference(key: .lastVersionLaunched, storage: store)
         _seenInvites = UserPreference(key: .seenInvites, defaultValue: [], storage: store)
         _hasSeenNewSoundBanner = UserPreference(key: .hasSeenNewSoundBanner, defaultValue: true, storage: store)
-        _appAppearance = UserPreference(key: .appAppearance, defaultValue: .system, storage: store)
+        _appAppearance = UserPreference(key: .appAppearance, defaultValue: .light, storage: store)
         _appLockNumberOfPINAttempts = UserPreference(key: .appLockNumberOfPINAttempts, defaultValue: 0, storage: store)
         _enableNotifications = UserPreference(key: .enableNotifications, defaultValue: true, storage: store)
         _enableInAppNotifications = UserPreference(key: .enableInAppNotifications, defaultValue: true, storage: store)
