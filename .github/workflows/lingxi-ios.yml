@@ -19,7 +19,13 @@ jobs:
           persist-credentials: false
 
       - name: Setup environment
-        run: source ci_scripts/ci_common.sh && setup_github_actions_environment && xcodebuild -version
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.4.app
+          xcodebuild -version
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          sudo cp /tmp/xcodegen/xcodegen/bin/xcodegen /usr/local/bin/xcodegen || sudo cp $(find /tmp/xcodegen -name xcodegen -type f | head -1) /usr/local/bin/xcodegen
+          xcodegen --version
 
       - name: Generate project
         run: xcodegen generate
